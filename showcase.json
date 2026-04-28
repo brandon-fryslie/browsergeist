@@ -1,0 +1,64 @@
+{
+  "project": {
+    "eyebrow": "an experiment by brandon-fryslie",
+    "name": "browsergeist",
+    "tagline": "Undetectable browser automation for macOS via virtual HID drivers — physics-based cursor motion, OpenCV vision, no DOM API surface for the page to inspect.",
+    "github_url": "https://github.com/brandon-fryslie/browsergeist",
+    "language": "Python",
+    "license": "MIT",
+    "badges": ["macOS", "Python SDK + Swift daemon", "OS-level input"],
+    "ctas": [
+      { "label": "View source",   "url": "https://github.com/brandon-fryslie/browsergeist", "primary": true },
+      { "label": "README",        "url": "https://github.com/brandon-fryslie/browsergeist#readme" },
+      { "label": "Examples",      "url": "https://github.com/brandon-fryslie/browsergeist/tree/master/examples" }
+    ]
+  },
+
+  "hero": {
+    "kind": "code",
+    "code": "from browsergeist import HumanMouse, MotionProfiles, target\n\nbot = HumanMouse()\n\n# Vision: find an element on screen by template image\nbot.move_to(target(\"login_button.png\"))\nbot.click()\n\n# Type with human-like inter-key delay distribution\nbot.type(\"user@example.com\", delay_profile=\"natural\")\n\n# Careful, physics-driven motion to a submit button\nbot.move_to(target(\"submit.png\"), profile=MotionProfiles.CAREFUL)\nbot.click()\n\n# No navigator.webdriver. No CDP. No browser-side automation surface.\n# Events arrive at the OS the same way a human's mouse does."
+  },
+
+  "highlights": [
+    {
+      "title": "OS-level input, not browser API",
+      "description": "Events are injected through Core Graphics — the same path a real mouse and keyboard take. The browser sees an ordinary user. No navigator.webdriver, no CDP, no DOM-level automation hooks to detect."
+    },
+    {
+      "title": "Physics-based cursor motion",
+      "description": "Acceleration curves, velocity ceilings, natural jitter, occasional overshoot-and-correct. Distance is timed via Fitts' Law. Three preset profiles (NATURAL, CAREFUL, FAST) plus full custom configuration."
+    },
+    {
+      "title": "Vision targeting, not selectors",
+      "description": "OpenCV template matching with optional SIFT feature descriptors and pytesseract OCR. You point at things by image or text, the way a human would — no CSS selectors, no XPath, no DOM dependency at all."
+    },
+    {
+      "title": "Python SDK over Swift daemon",
+      "description": "Scripts run in Python; an out-of-process Swift control daemon owns the actual Core Graphics injection. The boundary keeps the SDK ergonomic while the daemon handles platform privilege isolation."
+    },
+    {
+      "title": "Different shape than Selenium / Playwright",
+      "description": "Those tools speak the browser's automation protocol. browsergeist doesn't speak any browser protocol — it speaks the operating system's input stack. That makes it slower per action but invisible from inside the page."
+    },
+    {
+      "title": "macOS, with sharp permission requirements",
+      "description": "Requires Accessibility, Screen Recording, and Input Monitoring entitlements. The README walks through granting them; the project is honest that this isn't a one-line install."
+    }
+  ],
+
+  "quickstart": {
+    "code": "# Clone and build\ngit clone https://github.com/brandon-fryslie/browsergeist\ncd browsergeist\nmake python   # uv-managed Python deps\nmake build    # Swift control daemon\nmake sign     # optional: sign with entitlements\n\n# Grant macOS permissions to the daemon binary:\n#   System Settings → Privacy & Security →\n#     Accessibility · Screen Recording · Input Monitoring\n\n# Start the daemon in the background\nmake daemon\n\n# Run an example\n./run_example.sh examples/browser_automation_demo.py"
+  },
+
+  "links": [
+    { "label": "Examples directory",        "url": "https://github.com/brandon-fryslie/browsergeist/tree/master/examples" },
+    { "label": "TESTING.md",                "url": "https://github.com/brandon-fryslie/browsergeist/blob/master/TESTING.md" },
+    { "label": "AGENT.md — architecture notes", "url": "https://github.com/brandon-fryslie/browsergeist/blob/master/AGENT.md" },
+    { "label": "deployed-sites index",      "url": "https://brandon-fryslie.github.io/" }
+  ],
+
+  "headings": {
+    "highlights": "What it does",
+    "quickstart": "Build and run"
+  }
+}
